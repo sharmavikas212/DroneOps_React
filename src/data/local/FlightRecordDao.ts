@@ -19,17 +19,28 @@ export interface IFlightRecordDao {
 export class FlightRecordDao implements IFlightRecordDao {
   private initPromise: Promise<void> | null = null;
 
-  constructor(private db: SQLite.SQLiteDatabase = FlightDatabase.getDatabase()) {}
+  constructor(private db?: SQLite.SQLiteDatabase) {}
+
+  private async getDb(): Promise<SQLite.SQLiteDatabase> {
+    if (!this.db) {
+      this.db = await FlightDatabase.getDatabaseAsync();
+    }
+    return this.db;
+  }
 
   async initDatabase(): Promise<void> {
     if (!this.initPromise) {
-      this.initPromise = FlightDatabase.initDatabase(this.db);
+      this.initPromise = (async () => {
+        const db = await this.getDb();
+        await FlightDatabase.initDatabase(db);
+      })();
     }
     await this.initPromise;
   }
 
   async insertFlightRecord(record: FlightRecord): Promise<void> {
     await this.initDatabase();
+    const db = await this.getDb();
     const query = `
       INSERT INTO flight_records (
         id, startTimeMillis, endTimeMillis, durationSeconds,
@@ -37,7 +48,7 @@ export class FlightRecordDao implements IFlightRecordDao {
       ) VALUES (?, ?, ?, ?, ?, ?, ?);
     `;
 
-    await this.db.runAsync(
+    await db.runAsync(
       query,
       record.id,
       record.startTimeMillis,
@@ -51,20 +62,23 @@ export class FlightRecordDao implements IFlightRecordDao {
 
   async getAllFlightRecords(): Promise<FlightRecord[]> {
     await this.initDatabase();
+    const db = await this.getDb();
     const query = `SELECT * FROM flight_records ORDER BY startTimeMillis DESC;`;
-    const results = await this.db.getAllAsync<FlightRecord>(query);
+    const results = await db.getAllAsync<FlightRecord>(query);
     return results;
   }
 
   async deleteFlightRecord(id: string): Promise<void> {
     await this.initDatabase();
+    const db = await this.getDb();
     const query = `DELETE FROM flight_records WHERE id = ?;`;
-    await this.db.runAsync(query, id);
+    await db.runAsync(query, id);
   }
 
   async clearAllFlightRecords(): Promise<void> {
     await this.initDatabase();
+    const db = await this.getDb();
     const query = `DELETE FROM flight_records;`;
-    await this.db.runAsync(query);
+    await db.runAsync(query);
   }
 }

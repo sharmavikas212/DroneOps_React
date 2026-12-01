@@ -33,10 +33,22 @@ export class FlightDatabase {
   }
 
   /**
+   * Returns the shared SQLite database instance asynchronously.
+   * Safe on web where the SQLite worker loads asynchronously.
+   */
+  static async getDatabaseAsync(dbName: string = DATABASE_NAME): Promise<SQLite.SQLiteDatabase> {
+    if (!this.instance) {
+      this.instance = await SQLite.openDatabaseAsync(dbName);
+    }
+    return this.instance;
+  }
+
+  /**
    * Initializes schema and creates tables if they do not already exist.
    */
-  static async initDatabase(db: SQLite.SQLiteDatabase = this.getDatabase()): Promise<void> {
-    await db.execAsync(CREATE_FLIGHT_RECORDS_TABLE_QUERY);
+  static async initDatabase(db?: SQLite.SQLiteDatabase): Promise<void> {
+    const database = db ?? (await this.getDatabaseAsync());
+    await database.execAsync(CREATE_FLIGHT_RECORDS_TABLE_QUERY);
   }
 
   /**
