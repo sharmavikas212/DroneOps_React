@@ -18,7 +18,7 @@ The screenshots below show the current React Native telemetry dashboard and flig
 The dashboard displays connection status, altitude, airspeed, heading, battery state, tactical GPS position, and live flight trail.
 
 <p align="center">
-  <img width="1080" height="2400" alt="Screenshot_20261201_144215_DroneOps" src="https://github.com/user-attachments/assets/9b9c1887-5fd7-48ed-81c3-006fa35def51" />
+  <img width="270" height="600" alt="Screenshot_20261201_144215_DroneOps" src="https://github.com/user-attachments/assets/9b9c1887-5fd7-48ed-81c3-006fa35def51" />
 </p>
 
 
@@ -28,7 +28,7 @@ The dashboard displays connection status, altitude, airspeed, heading, battery s
 Completed telemetry sessions are summarized and stored locally with duration, peak altitude, average speed, and minimum battery level.
 
 <p align="center">
-  <img width="1080" height="2400" alt="Screenshot_20261201_144226_DroneOps" src="https://github.com/user-attachments/assets/7f4a0e24-5bba-4aee-83ca-d02e42483a11" />
+  <img width="270" height="600" alt="Screenshot_20261201_144226_DroneOps" src="https://github.com/user-attachments/assets/7f4a0e24-5bba-4aee-83ca-d02e42483a11" />
 </p>
 
 ### App walkthrough video
