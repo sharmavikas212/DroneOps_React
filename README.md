@@ -5,17 +5,47 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-E5E5E5)](https://github.com/sharmavikas212/DroneOps_React)
 
-**DroneOps Mobile** is a cross-platform ground control and telemetry monitoring application designed for real-time UAV situational awareness and flight session analytics. Built with Expo, React Native, and TypeScript, it serves as the cross-platform counterpart and evolution of the native Android [DroneOps](https://github.com/sharmavikas212/DroneOps) client.
+**DroneOps Mobile** is a cross-platform ground control and telemetry monitoring application designed for real-time UAV situational awareness and flight session analytics. Built with Expo, React Native, and TypeScript, it provides a tactical dashboard and persistent flight history for Android and iOS.
+
+---
+
+## Latest demo
+
+The screens below show the DroneOps dashboard and flight-history experience. The app displays live telemetry, a mapped flight path, battery status, and saved flight summaries.
+
+### Telemetry dashboard
+
+Monitor connection status, battery, altitude, airspeed, heading, GPS position, and the live tactical map.
+
+<p align="center">
+  <img width="270" alt="DroneOps telemetry dashboard" src="https://github.com/user-attachments/assets/43e5f600-fb7d-4c14-a429-1186c22c0698" />
+</p>
+
+### Flight history
+
+Review locally saved flight sessions with duration, peak altitude, average speed, and minimum battery level.
+
+<p align="center">
+  <img width="270" alt="DroneOps flight history" src="https://github.com/user-attachments/assets/1c3691c1-ef2c-4b9e-91e8-f5b7b7401f3c" />
+</p>
+
+### App walkthrough video
+
+Watch the walkthrough of the dashboard and flight-history flow:
+
+https://github.com/user-attachments/assets/a83be956-66b6-4574-a370-f8bbddd658c8
+
+> The screenshots and walkthrough are from the companion [Android implementation](https://github.com/sharmavikas212/DroneOps). Replace these with React Native captures when available.
 
 ---
 
 ## Key Capabilities
 
 - **Real-Time Telemetry Streaming**: Low-latency rendering of critical flight parameters including altitude, airspeed, 3-axis orientation, battery state, and live GPS coordinates.
-- **Fail-Safe Watchdog Architecture**: Resilient telemetry ingestion engine featuring an automated 3-second heartbeat watchdog, explicit connection state machines, and graceful stale-data retention during intermittent RF/signal degradation.
-- **Edge Flight Analytics & Persistence**: Offline-first session recording powered by local SQLite (`expo-sqlite`). Persists aggregated flight summaries (durations, peak altitudes, velocity profiles, minimum voltage thresholds) without disk-thrashing intermediate high-frequency packets.
-- **Tactical Dark UI**: Utilitarian, high-contrast dark interface engineered for outdoor field readability with semantic color-coding (Operational, Caution, Critical Disconnect).
-- **Decoupled Telemetry Abstraction**: Swappable `TelemetrySource` interface allowing seamless runtime switching between simulated test streams, local network sockets, and hardware-specific drone SDK adapters.
+- **Fail-Safe Watchdog Architecture**: Resilient telemetry ingestion engine featuring an automated 3-second heartbeat watchdog, explicit connection state machines, and graceful stale-data retention.
+- **Edge Flight Analytics & Persistence**: Offline-first session recording powered by local SQLite (`expo-sqlite`). Persists aggregated flight summaries, including duration, peak altitude, velocity profile, and minimum battery level.
+- **Tactical Dark UI**: Utilitarian, high-contrast dark interface engineered for outdoor field readability with semantic color-coding for operational, caution, and critical states.
+- **Decoupled Telemetry Abstraction**: Swappable `TelemetrySource` interface allowing runtime switching between simulated test streams, local network sockets, and hardware-specific drone integrations.
 
 ---
 
@@ -62,8 +92,8 @@ DroneOps enforces strict boundary isolation and unidirectional data flow across 
 | **Language** | TypeScript (Strict Mode) |
 | **Routing** | Expo Router (File-based routing) |
 | **Local Storage** | `expo-sqlite` |
-| **Testing** | Jest with Deterministic Fake Timers |
-| **Styling & Assets** | Utilitarian Tactical Dark Theme |
+| **Testing** | Jest with deterministic fake timers |
+| **Styling & Assets** | Utilitarian tactical dark theme |
 
 ---
 
@@ -97,7 +127,7 @@ DroneOps enforces strict boundary isolation and unidirectional data flow across 
 
 ## Verification & Testing
 
-DroneOps enforces 100% deterministic testing. Test suites utilize controllable telemetry fakes and virtual clocks to ensure reproducible, flake-free CI execution.
+DroneOps uses deterministic tests with controllable telemetry fakes and virtual clocks to keep test execution reproducible.
 
 ```bash
 # Run unit and integration tests
@@ -112,7 +142,7 @@ npx tsc --noEmit
 ## Related Projects & Migration Tracking
 
 - **Android Native Client**: [sharmavikas212/DroneOps](https://github.com/sharmavikas212/DroneOps) — Native Kotlin/Jetpack Compose reference implementation.
-- **Migration Matrix & Roadmap**: [docs/migration-matrix.md](docs/migration-matrix.md) — Comprehensive tracking document mapping every native Android component to its React Native counterpart and SpecKit feature status.
+- **Migration Matrix & Roadmap**: [docs/migration-matrix.md](docs/migration-matrix.md) — Tracking document mapping Android components to their React Native counterparts and migration status.
 
 ---
 
